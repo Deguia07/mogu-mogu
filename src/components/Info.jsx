@@ -57,9 +57,9 @@ export function Buy({ moving }) {
         </div>
         <h3>Convenience and drug stores</h3>
       </div>
-      <StoreRow stores={[...quickStops]} moving={moving} seconds={34} />
+      <StoreRow stores={[...quickStops]} moving={moving} seconds={50} />
       <div className="wrap"><h3>Supermarkets</h3></div>
-      <StoreRow stores={supermarkets} shift={3} moving={moving} seconds={58} reverse />
+      <StoreRow stores={supermarkets} shift={3} moving={moving} seconds={85} reverse />
       <div className="wrap">
         <div className="online">
           <p>Or have it delivered:</p>

@@ -14,8 +14,7 @@ export default function Flavors({ onAdd, onDetails }) {
           <li key={f.id} className="card" data-fly style={themeOf(f)}>
             <button type="button" className="card-art" onClick={() => onDetails(f)} aria-label={`View ${f.name}`}>
               <Fruit id={f.id} />
-              <Fruit id={f.id} className="left-fruit" />
-              <Bottle flavor={f} />
+              <Bottle flavor={f} small />
             </button>
             <div className="card-text">
               <h3>{f.name}</h3>

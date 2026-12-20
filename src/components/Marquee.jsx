@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-// A banner that loops forever and speeds up while the page is being scrolled.
+// A slow looping banner. It only runs while it is on screen.
 export default function Marquee({ children, moving, reverse = false, seconds = 40, className = '' }) {
   const track = useRef(null)
 
@@ -10,29 +10,26 @@ export default function Marquee({ children, moving, reverse = false, seconds = 4
       { transform: ['translateX(0)', 'translateX(-50%)'] },
       { duration: seconds * 1000, iterations: Infinity, direction: reverse ? 'reverse' : 'normal' },
     )
-    if (!moving) loop.pause()
+    loop.pause()
 
-    let last = scrollY
-    let calm
-    const rush = () => {
-      loop.updatePlaybackRate(1 + Math.min(5, Math.abs(scrollY - last) / 14))
-      last = scrollY
-      clearTimeout(calm)
-      calm = setTimeout(() => loop.updatePlaybackRate(1), 160)
-    }
+    let visible = false
     const box = track.current.parentElement
     const stop = () => loop.pause()
-    const go = () => moving && loop.play()
+    const go = () => moving && visible && loop.play()
+    const watcher = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      if (visible) go()
+      else stop()
+    })
 
-    addEventListener('scroll', rush, { passive: true })
+    watcher.observe(box)
     box.addEventListener('pointerenter', stop)
     box.addEventListener('pointerleave', go)
     box.addEventListener('focusin', stop)
     box.addEventListener('focusout', go)
     return () => {
       loop.cancel()
-      clearTimeout(calm)
-      removeEventListener('scroll', rush)
+      watcher.disconnect()
       box.removeEventListener('pointerenter', stop)
       box.removeEventListener('pointerleave', go)
       box.removeEventListener('focusin', stop)

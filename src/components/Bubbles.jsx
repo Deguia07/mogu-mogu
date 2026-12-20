@@ -31,7 +31,7 @@ function makeSprite(color) {
   return c
 }
 
-// Full-screen bubbles: a big rush when the flavor changes, a few quiet ones in the hero.
+// A short, light rush of bubbles when the flavor changes. Nothing runs in between.
 export default function Bubbles({ flavor }) {
   const canvasRef = useRef(null)
   const engine = useRef(null)
@@ -48,7 +48,7 @@ export default function Bubbles({ flavor }) {
     let height = 0
 
     const resize = () => {
-      const ratio = Math.min(devicePixelRatio, 2)
+      const ratio = 1
       width = innerWidth
       height = innerHeight
       canvas.width = width * ratio
@@ -88,9 +88,9 @@ export default function Bubbles({ flavor }) {
       sprite: makeSprite(flavor.liquid),
       setColor(color) { this.sprite = makeSprite(color) },
       burst() {
-        const amount = width < 700 ? 60 : 120
+        const amount = width < 700 ? 14 : 26
         add(Array.from({ length: amount }, () => {
-          const r = Math.random() < 0.14 ? rand(45, 85) : rand(6, 32)
+          const r = Math.random() < 0.15 ? rand(36, 56) : rand(8, 26)
           return {
             r, sprite: this.sprite, x: rand(0, width), y: height + r, end: rand(-80, height * 0.35),
             speed: rand(420, 900), sway: rand(2, 5), drift: rand(6, 26), phase: rand(0, 6), age: -rand(0, 0.55), alpha: 1,
@@ -99,18 +99,9 @@ export default function Bubbles({ flavor }) {
       },
     }
 
-    const quiet = setInterval(() => {
-      if (document.hidden || width < 700 || scrollY > height * 0.4) return
-      add([{
-        r: rand(4, 12), sprite: engine.current.sprite, x: rand(width * 0.56, width * 0.94), y: height + 10, end: rand(90, height * 0.5),
-        speed: rand(50, 110), sway: rand(1, 2), drift: rand(6, 14), phase: rand(0, 6), age: 0, alpha: 0.85,
-      }])
-    }, 650)
-
     resize()
     addEventListener('resize', resize)
     return () => {
-      clearInterval(quiet)
       cancelAnimationFrame(frame)
       removeEventListener('resize', resize)
       engine.current = null

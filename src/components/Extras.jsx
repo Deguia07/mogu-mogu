@@ -39,7 +39,7 @@ export function Pack({ onAddPack }) {
                 <li key={i} style={f && themeOf(f)}>
                   {f && (
                     <button type="button" aria-label={`Take out ${f.name}, slot ${i + 1}`} onClick={() => setPack(pack.filter((_, n) => n !== i))}>
-                      <Bottle key={f.id} flavor={f} className="drop-in" />
+                      <Bottle key={f.id} flavor={f} className="drop-in" small />
                     </button>
                   )}
                 </li>

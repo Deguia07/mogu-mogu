@@ -43,7 +43,7 @@ p { text-wrap: pretty; }
 .count { min-width: 24px; padding-inline: 6px; border-radius: 8px; background: #fff; color: var(--accent); text-align: center; font-variant-numeric: tabular-nums; line-height: 24px; }
 
 @keyframes pop { from { transform: translateY(40px) scale(.94); opacity: 0; } }
-.bottle { display: block; max-width: 100%; }
+.bottle { display: block; width: auto; max-width: 100%; object-fit: contain; }
 .pop { animation: pop .5s cubic-bezier(.2, .9, .3, 1.2); }
 
 /* Flavors */

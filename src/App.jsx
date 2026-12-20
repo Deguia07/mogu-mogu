@@ -20,10 +20,10 @@ const prefersStill = () => matchMedia('(prefers-reduced-motion: reduce)').matche
 function Banners({ moving }) {
   return (
     <div className="banners">
-      <Marquee moving={moving} seconds={36} className="band brand">
+      <Marquee moving={moving} seconds={55} className="band brand">
         {[...flavors, ...flavors].map((f, i) => <span key={i}>mogu mogu <Fruit id={f.id} /></span>)}
       </Marquee>
-      <Marquee moving={moving} seconds={60} reverse className="band stores-band">
+      <Marquee moving={moving} seconds={90} reverse className="band stores-band">
         {[...quickStops, ...supermarkets].map((s) => <span key={s}>{s} <i /></span>)}
       </Marquee>
     </div>
@@ -37,7 +37,6 @@ function Site() {
   const [cartOpen, setCartOpen] = useState(false)
   const [toast, setToast] = useState(null)
   const [moving, setMoving] = useState(() => !prefersStill())
-  const [touched, setTouched] = useState(false)
 
   useEffect(() => {
     if (!toast) return
@@ -45,23 +44,7 @@ function Site() {
     return () => clearTimeout(timer)
   }, [toast])
 
-  // The hero changes flavor by itself until the visitor picks one.
-  useEffect(() => {
-    if (!moving || touched) return
-    const timer = setInterval(() => {
-      if (document.hidden || scrollY > innerHeight * 0.4 || document.querySelector('dialog[open]')) return
-      setFlavor((now) => flavors[(flavors.indexOf(now) + 1) % flavors.length])
-    }, 6000)
-    return () => clearInterval(timer)
-  }, [moving, touched])
-
-  const pick = (f) => {
-    setTouched(true)
-    setFlavor(f)
-  }
-
   const addToCart = (f, qty, event) => {
-    setTouched(true)
     flyToCart(event.currentTarget.closest('[data-fly]')?.querySelector('.bottle'))
     add(f.id, qty)
     setDetails(null)
@@ -77,11 +60,11 @@ function Site() {
     <div className="site" style={themeOf(flavor)}>
       <Header onCart={() => setCartOpen(true)} />
       <main>
-        <Hero flavor={flavor} onPick={pick} onAdd={addToCart} moving={moving} onToggleMoving={() => setMoving(!moving)} />
+        <Hero flavor={flavor} onPick={setFlavor} onAdd={addToCart} moving={moving} onToggleMoving={() => setMoving(!moving)} />
         <Banners moving={moving} />
         <Flavors onAdd={addToCart} onDetails={setDetails} />
         <Pack onAddPack={addPack} />
-        <Merienda flavor={flavor} onPick={pick} />
+        <Merienda flavor={flavor} onPick={setFlavor} />
         <Nata />
         <Recipes />
         <Buy moving={moving} />

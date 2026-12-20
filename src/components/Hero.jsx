@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
 import { flavors, peso } from '../data/flavors'
 import Bottle from './Bottle'
 import Fruit from './Fruit'
@@ -28,24 +28,17 @@ function Splash({ flavor }) {
 }
 
 export default function Hero({ flavor, onPick, onAdd, moving, onToggleMoving }) {
-  // The old color stays underneath while the new one spreads over it.
-  const [settled, setSettled] = useState(flavor.bg)
+  // Load every bottle early so switching flavor never shows an empty space.
+  useEffect(() => {
+    flavors.forEach((f) => { new Image().src = f.image ?? `/img/bottle-${f.id}.webp` })
+  }, [])
 
   // The name is split so the bottle can stand in the middle of it.
   const letters = [...flavor.name]
   const half = Math.ceil(letters.length / 2)
 
-  const follow = (e) => {
-    if (e.pointerType !== 'mouse') return
-    const box = e.currentTarget.getBoundingClientRect()
-    e.currentTarget.style.setProperty('--mx', ((e.clientX - box.left) / box.width - 0.5).toFixed(3))
-    e.currentTarget.style.setProperty('--my', ((e.clientY - box.top) / box.height - 0.5).toFixed(3))
-  }
-
   return (
-    <section className="hero" id="top" style={{ backgroundColor: settled }} onPointerMove={follow} data-fly>
-      <div key={flavor.id} className="wash" style={{ backgroundColor: flavor.bg }} onAnimationEnd={() => setSettled(flavor.bg)} />
-
+    <section className="hero" id="top" data-fly>
       <div className="wrap hero-grid">
         <h1>You gotta chew.</h1>
         <p className="tagline">Iniinom na, nginunguya pa.</p>
@@ -57,13 +50,10 @@ export default function Hero({ flavor, onPick, onAdd, moving, onToggleMoving }) 
               <span key={side}>{part.map((c, i) => <b key={i} style={{ '--i': i + side * half }}>{c}</b>)}</span>
             ))}
           </p>
-          <div className="layer mid">
-            <Bottle flavor={flavor} className="pour" wet />
-            {[1, 2, 3, 4].map((n) => <i key={n} className={`drip d${n}`} />)}
-          </div>
+          <div className="layer mid"><Bottle flavor={flavor} className="pour" /></div>
           <div className="layer near">
-            {[1, 2, 3, 4, 5, 6].map((n) => <Fruit key={n} id={flavor.id} className={`float f${n}`} />)}
-            {[1, 2, 3, 4].map((n) => <i key={n} className={`cube c${n}`} />)}
+            {[1, 2, 3, 4].map((n) => <Fruit key={n} id={flavor.id} className={`float f${n}`} />)}
+            <i className="cube c1" /><i className="cube c3" />
           </div>
         </div>
 
@@ -72,7 +62,7 @@ export default function Hero({ flavor, onPick, onAdd, moving, onToggleMoving }) 
           <a className="btn ghost" href="#buy">Where to buy</a>
         </div>
         <div className="hero-right">
-          <p aria-live={moving ? 'off' : 'polite'}><strong>{flavor.name}.</strong> {flavor.note}</p>
+          <p aria-live="polite"><strong>{flavor.name}.</strong> {flavor.note}</p>
           <button type="button" className="btn" onClick={(e) => onAdd(flavor, 1, e)}>Add to cart, {peso(flavor.price)}</button>
         </div>
       </div>

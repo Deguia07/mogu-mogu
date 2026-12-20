@@ -5,9 +5,7 @@
 .flying { position: fixed; z-index: 30; pointer-events: none; }
 
 /* Hero */
-.hero { --bottle: clamp(360px, min(64svh, 70vw), 640px); --gap: calc(var(--bottle) * .4255 + 36px); position: relative; color: var(--ink); overflow: hidden; }
-.wash { position: absolute; inset: 0; animation: wash 1s cubic-bezier(.5, 0, .2, 1); }
-@keyframes wash { from { clip-path: circle(0 at 50% 100%); } to { clip-path: circle(150% at 50% 100%); } }
+.hero { --bottle: clamp(360px, min(64svh, 70vw), 640px); --gap: calc(var(--bottle) * .4255 + 36px); position: relative; background: var(--bg); color: var(--ink); overflow: hidden; transition: background-color .5s; }
 .hero-grid { position: relative; display: grid; grid-template-columns: 1fr var(--gap) 1fr; grid-template-rows: auto 1fr auto; min-height: clamp(440px, calc(100svh - 190px), 780px); padding-top: 20px; }
 .hero h1 { grid-area: 1 / 1; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: .95; color: var(--accent); max-width: 5.6em; }
 .tagline { grid-area: 1 / 3; justify-self: end; text-align: right; font-weight: 700; font-size: 1.15rem; max-width: 12em; }
@@ -21,16 +19,14 @@
 .big-name { --side: calc((min(var(--wrap), 100vw - 40px) - var(--gap) - 20px) / 2); position: absolute; top: 50%; translate: 0 -50%; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); width: 100%; font: 400 min(10.5rem, calc(var(--side) / var(--half) / .66)) / 1 'Bagel Fat One', sans-serif; color: #fff; white-space: nowrap; }
 .big-name span { display: flex; }
 .big-name span:first-child { justify-content: flex-end; }
-.big-name b { font-weight: 400; text-shadow: 0 4px 14px color-mix(in srgb, var(--accent) 45%, transparent); animation: letter .7s calc(.12s + var(--i) * .045s) cubic-bezier(.2, 1.3, .4, 1) backwards; }
+.big-name b { font-weight: 400; animation: letter .7s calc(.12s + var(--i) * .045s) cubic-bezier(.2, 1.3, .4, 1) backwards; }
 @keyframes letter { from { transform: translateY(70%) rotate(14deg); opacity: 0; } }
 
-.layer { transition: translate .5s cubic-bezier(.2, .7, .3, 1); }
-.far { position: absolute; inset: 0; display: grid; place-items: center; translate: calc(var(--mx, 0) * -24px) calc(var(--my, 0) * -16px); }
-.mid { position: relative; translate: calc(var(--mx, 0) * 18px) calc(var(--my, 0) * 12px); }
-.near { position: absolute; inset: 0; translate: calc(var(--mx, 0) * 60px) calc(var(--my, 0) * 44px); pointer-events: none; }
-.splash { width: min(calc(var(--bottle) * 1.38), 92%); animation: splash .9s .15s cubic-bezier(.2, 1.2, .4, 1) backwards, slosh 7s 1s ease-in-out infinite alternate; }
+.far { position: absolute; inset: 0; display: grid; place-items: center; }
+.mid { position: relative; }
+.near { position: absolute; inset: 0; pointer-events: none; }
+.splash { width: min(calc(var(--bottle) * 1.38), 92%); animation: splash .9s .15s cubic-bezier(.2, 1.2, .4, 1) backwards; }
 @keyframes splash { from { transform: scale(.15) rotate(-24deg); opacity: 0; } }
-@keyframes slosh { to { transform: rotate(3deg) scale(1.03, .97); } }
 .mid .bottle { height: var(--bottle); }
 .pour { animation: pour .9s cubic-bezier(.2, 1.15, .35, 1); transform-origin: 50% 90%; }
 @keyframes pour {
@@ -38,28 +34,16 @@
   55% { transform: translateY(-4%) rotate(5deg); opacity: 1; }
   75% { transform: translateY(1%) rotate(-3deg); }
 }
-.mid .bottle { will-change: transform; }
-.drip { position: absolute; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 65% 65% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff 18%, rgb(255 255 255 / .35) 45%, rgb(255 255 255 / .7)); animation: drip 6s ease-in infinite backwards; }
-.d1 { left: 17%; top: 44%; animation-delay: 1.2s; }
-.d2 { left: 82%; top: 38%; animation-delay: 3.4s; }
-.d3 { left: 64%; top: 60%; animation-delay: 5s; }
-.d4 { left: 31%; top: 70%; animation-delay: 2.5s; }
-@keyframes drip { 0% { opacity: 0; scale: .3; } 25%, 55% { transform: none; opacity: 1; scale: 1; } 95% { transform: translateY(74px); opacity: 1; } 100% { transform: translateY(80px); opacity: 0; } }
 
-.float { position: absolute; width: var(--s); height: var(--s); animation: burst-in .9s cubic-bezier(.2, 1.1, .4, 1) backwards, bob 5s ease-in-out infinite alternate; }
+.float { position: absolute; width: var(--s); height: var(--s); animation: burst-in .9s cubic-bezier(.2, 1.1, .4, 1) backwards; }
 @keyframes burst-in { from { left: 50%; top: 55%; scale: .1; opacity: 0; } }
-@keyframes bob { to { transform: translateY(-20px) rotate(10deg); } }
 .f1 { --s: 104px; left: 61%; top: 8%; rotate: 14deg; }
-.f2 { --s: 62px; left: 28%; top: 14%; rotate: -20deg; animation-delay: 0s, -2s; }
-.f3 { --s: 84px; left: 33%; top: 66%; rotate: 18deg; animation-delay: 0s, -3s; }
-.f4 { --s: 54px; left: 66%; top: 70%; rotate: -28deg; animation-delay: 0s, -1s; }
-.f5 { --s: 46px; left: 11%; top: 33%; rotate: 30deg; animation-delay: 0s, -4s; }
-.f6 { --s: 58px; left: 84%; top: 26%; rotate: -12deg; animation-delay: 0s, -2.5s; }
-.cube { position: absolute; width: var(--s); aspect-ratio: 1; border-radius: 26%; background: linear-gradient(135deg, rgb(255 255 255 / .95), rgb(255 255 255 / .35) 55%, rgb(255 255 255 / .75)); box-shadow: inset 2px 2px 5px #fff, inset -5px -6px 10px color-mix(in srgb, var(--liquid) 45%, transparent), 0 8px 14px rgb(0 0 0 / .1); animation: burst-in 1s cubic-bezier(.2, 1.1, .4, 1) backwards, bob 6s ease-in-out infinite alternate; }
+.f2 { --s: 62px; left: 28%; top: 14%; rotate: -20deg; }
+.f3 { --s: 84px; left: 33%; top: 66%; rotate: 18deg; }
+.f4 { --s: 54px; left: 66%; top: 70%; rotate: -28deg; }
+.cube { position: absolute; width: var(--s); aspect-ratio: 1; border-radius: 26%; background: linear-gradient(135deg, rgb(255 255 255 / .95), rgb(255 255 255 / .35) 55%, rgb(255 255 255 / .75)); animation: burst-in 1s cubic-bezier(.2, 1.1, .4, 1) backwards; }
 .c1 { --s: 46px; left: 38%; top: 5%; rotate: -14deg; }
-.c2 { --s: 34px; left: 23%; top: 60%; rotate: 22deg; animation-delay: 0s, -2s; }
-.c3 { --s: 54px; left: 70%; top: 46%; rotate: 10deg; animation-delay: 0s, -4s; }
-.c4 { --s: 32px; left: 57%; top: 84%; rotate: 28deg; animation-delay: 0s, -3s; }
+.c3 { --s: 54px; left: 70%; top: 46%; rotate: 10deg; }
 
 /* Bottle shelf, works as the flavor picker */
 .shelf { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; border: 0; min-width: 0; height: 118px; overflow: hidden; }
@@ -82,19 +66,15 @@
 .band { width: 104%; margin-left: -2%; }
 .band span { display: inline-flex; align-items: center; white-space: nowrap; }
 .brand { position: relative; z-index: 1; rotate: -1.6deg; padding-block: 10px; background: var(--accent); color: #fff; font: 400 clamp(2.25rem, 4.5vw, 3.75rem) / 1.25 'Bagel Fat One', sans-serif; transition: background-color .5s; }
-.brand svg { width: 1.05em; height: 1.05em; margin-inline: .35em; animation: wiggle 1.6s ease-in-out infinite alternate; }
-.brand span:nth-child(even) svg { animation-delay: -.8s; }
-@keyframes wiggle { from { transform: rotate(-16deg); } to { transform: rotate(16deg) scale(1.12); } }
+.brand .fruit { width: 1.05em; height: 1.05em; margin-inline: .35em; }
 .stores-band { rotate: -1.6deg; margin-top: 0; padding-block: 12px; background: #fff; color: #241c18; border-bottom: 2px solid #241c18; font-weight: 700; font-size: 1.2rem; }
-.stores-band i { width: 14px; height: 14px; margin-inline: 22px; border-radius: 4px; background: var(--liquid); border: 2px solid #241c18; animation: spin 5s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
+.stores-band i { width: 14px; height: 14px; margin-inline: 22px; border-radius: 4px; background: var(--liquid); border: 2px solid #241c18; }
 
 /* Flavor cards */
 .card-art { position: relative; }
 .card-art .bottle { position: relative; z-index: 1; height: 310px; }
-.card-art > svg:not(.bottle) { position: absolute; width: 84px; height: 84px; left: 50%; top: 50%; margin: -42px; opacity: 0; transition: transform .55s cubic-bezier(.2, 1.3, .4, 1), opacity .2s; }
-.card:hover .card-art > svg:not(.bottle), .card:focus-within .card-art > svg:not(.bottle) { opacity: 1; transform: translate(110px, -70px) rotate(18deg); }
-.card:hover .card-art > .left-fruit:not(.bottle), .card:focus-within .card-art > .left-fruit:not(.bottle) { transform: translate(-110px, 70px) rotate(-22deg) scale(.8); }
+.card-art > .fruit { position: absolute; width: 84px; height: 84px; left: 50%; top: 50%; margin: -42px; opacity: 0; transition: transform .55s cubic-bezier(.2, 1.3, .4, 1), opacity .2s; }
+.card:hover .card-art > .fruit, .card:focus-within .card-art > .fruit { opacity: 1; transform: translate(110px, -70px) rotate(18deg); }
 
 /* Six-pack */
 .pack { background: #fff3d9; padding-block: clamp(64px, 8vw, 110px); }
@@ -103,7 +83,7 @@
 .pack-buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 26px 12px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 16px 6px 10px; border: 2px solid #241c18; border-radius: 14px; background: #fff; font-weight: 700; transition: transform .2s; }
 .chip:hover:not(:disabled) { transform: translateY(-3px) rotate(-2deg); }
-.chip svg { width: 28px; height: 28px; }
+.chip .fruit { width: 28px; height: 28px; }
 .chip:disabled, .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn:disabled:hover { background: var(--accent); border-color: var(--accent); }
 .crate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px; border-radius: 20px; background: #b97a41; box-shadow: inset 0 0 0 3px #8f5a2b, 0 16px 30px rgb(98 55 18 / .22); }
@@ -118,7 +98,7 @@
 .merienda { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
 .merienda-art { position: relative; display: grid; place-items: center; align-self: stretch; min-height: 480px; border-radius: 28px; background: var(--bg); overflow: hidden; transition: background-color .5s; }
 .merienda-art .bottle { height: 420px; }
-.merienda-art > svg:not(.bottle) { position: absolute; width: 130px; right: 8%; bottom: 8%; }
+.merienda-art > .fruit { height: auto; position: absolute; width: 130px; right: 8%; bottom: 8%; }
 .merienda .lead { margin-top: 12px; }
 .pairs { margin-top: 24px; }
 .pairs button { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: center; width: 100%; padding: 12px 14px; border: 0; border-radius: 16px; background: none; text-align: left; transition: background-color .25s, transform .25s; }
@@ -126,15 +106,15 @@
 .pairs strong { font-size: 1.15rem; }
 .pairs button:hover { transform: translateX(6px); }
 .pairs button[aria-pressed='true'] { background: var(--bg); color: var(--ink); }
-.pairs svg { width: 48px; height: 48px; }
+.pairs .fruit { width: 48px; height: 48px; }
 
 /* Recipes */
 .recipes { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
 .recipes article { position: relative; padding: 32px; border-radius: 28px; background: var(--bg); color: var(--ink); overflow: hidden; }
 .recipes article:first-child { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 250px; font-size: 1.15rem; }
-.recipes article > svg { position: absolute; width: 110px; right: -14px; top: -14px; rotate: 14deg; transition: transform .5s cubic-bezier(.2, 1.3, .4, 1); }
-.recipes article:first-child > svg { width: 250px; right: 8%; top: 4%; }
-.recipes article:hover > svg { transform: rotate(-12deg) scale(1.08); }
+.recipes article > .fruit { height: auto; position: absolute; width: 110px; right: -14px; top: -14px; rotate: 14deg; transition: transform .5s cubic-bezier(.2, 1.3, .4, 1); }
+.recipes article:first-child > .fruit { height: auto; width: 250px; right: 8%; top: 4%; }
+.recipes article:hover > .fruit { transform: rotate(-12deg) scale(1.08); }
 .recipes h3 { font-size: 1.75rem; max-width: 10em; padding-right: 56px; }
 .recipes article:first-child h3 { font-size: 2.5rem; }
 .recipes .meta { font-weight: 600; margin-block: 6px 12px; }
@@ -152,12 +132,6 @@
 .online p { font-weight: 700; margin-right: 8px; }
 .buy .fine { color: #5c524b; }
 .buy .fine a { color: inherit; }
-
-/* Sections ease in as they are scrolled to */
-@supports (animation-timeline: view()) {
-  .section-head, .card, .steps li, .recipes article, .crate, .nata h2 { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 55%; }
-  @keyframes rise { from { transform: translateY(60px); opacity: 0; } }
-}
 
 @media (max-width: 900px) {
   .pack-grid, .merienda, .recipes { grid-template-columns: 1fr; }
@@ -181,9 +155,7 @@
   .f4 { left: 80%; top: 76%; }
   .f1 { left: 72%; top: 4%; }
   .c1 { left: 20%; }
-  .c2 { left: 12%; }
   .c3 { left: 78%; }
-  .c4 { left: 70%; }
   .hero-right { order: 1; padding-bottom: 14px; }
   .hero-left { order: 2; }
   .shelf { height: 104px; }
@@ -197,10 +169,10 @@
 
 @media (max-width: 560px) {
   .card-art .bottle { height: 210px; }
-  .card-art > svg:not(.bottle) { display: none; }
+  .card-art > .fruit { display: none; }
   .recipes article { padding: 24px; }
   .recipes article:first-child { padding-top: 190px; }
-  .recipes article:first-child > svg { width: 180px; }
+  .recipes article:first-child > .fruit { height: auto; width: 180px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -290,6 +262,5 @@
 
 /* Touch screens have no hover, so the fruit is always out */
 @media (hover: none) and (min-width: 561px) {
-  .card-art > svg:not(.bottle) { opacity: 1; transform: translate(95px, -70px) rotate(18deg); }
-  .card-art > .left-fruit:not(.bottle) { transform: translate(-95px, 70px) rotate(-22deg) scale(.8); }
+  .card-art > .fruit { opacity: 1; transform: translate(95px, -70px) rotate(18deg); }
 }
